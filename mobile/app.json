@@ -22,9 +22,10 @@
         }
       ]
     ],
+    "scheme": "boardroom",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.equisoft.boardroombooking"
+      "bundleIdentifier": "com.masesi.boardroombooking"
     },
     "android": {
       "adaptiveIcon": {
@@ -32,7 +33,7 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "package": "com.equisoft.boardroombooking",
+      "package": "com.masesi.boardroombooking",
       "permissions": ["RECEIVE_BOOT_COMPLETED", "VIBRATE"]
     },
     "web": {
@@ -40,8 +41,9 @@
     },
     "extra": {
       "eas": {
-        "projectId": "boardroom-booking"
+        "projectId": "00000000-0000-0000-0000-000000000000"
       }
-    }
+    },
+    "owner": "masesi"
   }
 }

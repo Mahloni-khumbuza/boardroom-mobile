@@ -20,6 +20,7 @@ export function ResetPasswordScreen({ route, navigation }: ResetPasswordScreenPr
 
   const { control, handleSubmit, formState: { errors } } = useForm<ResetPasswordFormValues>({
     resolver: zodResolver(resetPasswordSchema),
+    defaultValues: { password: '', confirmPassword: '' },
   });
 
   const onSubmit = async (values: ResetPasswordFormValues) => {

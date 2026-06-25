@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet, Alert } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { LoginScreenProps } from '../../../navigation/types';
@@ -17,17 +17,20 @@ import { colors, spacing, typography } from '../../../design-system';
 export function LoginScreen({ navigation }: LoginScreenProps) {
   const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
+  const [loginError, setLoginError] = useState<string | null>(null);
 
   const { control, handleSubmit, formState: { errors } } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
+    defaultValues: { email: '', password: '' },
   });
 
   const onSubmit = async (values: LoginFormValues) => {
+    setLoginError(null);
     try {
       const result = await login(values).unwrap();
       await authService.persistLogin(dispatch, result.accessToken, result.user);
     } catch (err) {
-      Alert.alert('Login failed', extractApiError(err));
+      setLoginError(extractApiError(err));
     }
   };
 
@@ -44,7 +47,7 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
         render={({ field: { onChange, onBlur, value } }) => (
           <TextInput
             label="Email address"
-            placeholder="you@equisoft.com"
+            placeholder="you@boardroom.com"
             keyboardType="email-address"
             autoCapitalize="none"
             autoComplete="email"
@@ -70,6 +73,12 @@ export function LoginScreen({ navigation }: LoginScreenProps) {
           />
         )}
       />
+
+      {loginError && (
+        <View style={styles.errorBanner}>
+          <Text style={styles.errorText}>{loginError}</Text>
+        </View>
+      )}
 
       <PrimaryButton
         label="Sign In"
@@ -97,6 +106,17 @@ const styles = StyleSheet.create({
     marginBottom: spacing[1],
   },
   subtitle:  { fontSize: typography.fontSize.base, color: colors.text.secondary },
+  errorBanner: {
+    backgroundColor: colors.danger.light,
+    borderRadius: 8,
+    padding: spacing[3],
+    marginBottom: spacing[2],
+  },
+  errorText: {
+    color: colors.danger.dark,
+    fontSize: typography.fontSize.sm,
+    textAlign: 'center',
+  },
   loginBtn:  { marginTop: spacing[2] },
   forgotLink: {
     marginTop:  spacing[4],

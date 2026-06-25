@@ -7,6 +7,15 @@ import { AuthStack } from './AuthStack';
 import { MainTabs }  from './MainTabs';
 import { LoadingState } from '../shared/components/feedback/LoadingState';
 
+const linking = {
+  prefixes: ['boardroom://', 'exp://localhost:8081'],
+  config: {
+    screens: {
+      ResetPassword: 'reset-password',
+    },
+  },
+};
+
 export function RootNavigator() {
   const dispatch         = useAppDispatch();
   const isAuthenticated  = useAppSelector(selectIsAuthenticated);
@@ -21,7 +30,7 @@ export function RootNavigator() {
   if (isLoading) return <LoadingState message="Restoring session..." />;
 
   return (
-    <NavigationContainer>
+    <NavigationContainer linking={linking}>
       {isAuthenticated ? <MainTabs /> : <AuthStack />}
     </NavigationContainer>
   );

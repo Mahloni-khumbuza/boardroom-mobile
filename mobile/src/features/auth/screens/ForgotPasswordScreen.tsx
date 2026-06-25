@@ -20,6 +20,7 @@ export function ForgotPasswordScreen({ navigation }: ForgotPasswordScreenProps) 
 
   const { control, handleSubmit, formState: { errors } } = useForm<ForgotPasswordFormValues>({
     resolver: zodResolver(forgotPasswordSchema),
+    defaultValues: { email: '' },
   });
 
   const onSubmit = async (values: ForgotPasswordFormValues) => {
@@ -44,7 +45,7 @@ export function ForgotPasswordScreen({ navigation }: ForgotPasswordScreenProps) 
         render={({ field: { onChange, onBlur, value } }) => (
           <TextInput
             label="Email address"
-            placeholder="you@equisoft.com"
+            placeholder="you@boardroom.com"
             keyboardType="email-address"
             autoCapitalize="none"
             value={value}
